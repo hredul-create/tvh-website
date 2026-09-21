@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="bg-white border-t border-black/10 pt-20 pb-10 relative z-10 mt-20">
       <div className="container mx-auto px-6 max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-16">
           
           <div>
             <Link href="/" className="flex items-center gap-3 mb-6 inline-flex group">
@@ -33,24 +33,109 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold text-gray-900 mb-6 uppercase tracking-wider text-sm">Company</h4>
-            <ul className="space-y-3">
-              <li><a href="https://play.google.com/store/apps/details?id=com.localzi.nxtmeal&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-brand font-medium transition-colors">Download App</a></li>
+            <h4 className="font-bold text-gray-900 mb-6 uppercase tracking-wider text-xs sm:text-sm">Party Services</h4>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link href="/house-party-planner-bangalore" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  House Party Planners
+                </Link>
+              </li>
+              <li>
+                <Link href="/private-chef-home-party-bangalore" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  Private Chefs for Parties
+                </Link>
+              </li>
+              <li>
+                <Link href="/catering/small-gatherings-bangalore" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  Small Gathering Catering
+                </Link>
+              </li>
+              <li>
+                <Link href="/catering/live-food-counters" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  Live Food & Chaat Counters
+                </Link>
+              </li>
+              <li>
+                <Link href="/packages/house-party-all-in-one" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  All-in-One Party Package
+                </Link>
+              </li>
+              <li>
+                <Link href="/luxury-home-events-bangalore" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  Luxury Villa & HNI Events
+                </Link>
+              </li>
+              <li>
+                <Link href="/catering/housewarming-party-bangalore" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  Housewarming Caterers
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold text-gray-900 mb-6 uppercase tracking-wider text-sm">Contact</h4>
-            <ul className="space-y-4">
-              <li className="flex items-center gap-3 text-gray-500">
-                <Phone size={18} className="text-brand" />
+            <h4 className="font-bold text-gray-900 mb-6 uppercase tracking-wider text-xs sm:text-sm">Bangalore Localities</h4>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link href="/locations/indiranagar/house-party-planner" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  Indiranagar Party Planners
+                </Link>
+              </li>
+              <li>
+                <Link href="/locations/koramangala/party-planner" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  Koramangala Event Setup
+                </Link>
+              </li>
+              <li>
+                <Link href="/locations/hsr-layout/house-party-setup" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  HSR Layout House Parties
+                </Link>
+              </li>
+              <li>
+                <Link href="/locations/whitefield/kids-birthday-planner" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  Whitefield Birthday Organizers
+                </Link>
+              </li>
+              <li>
+                <Link href="/locations/sarjapur-road/housewarming-party" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  Sarjapur Road Caterers
+                </Link>
+              </li>
+              <li>
+                <Link href="/locations/sadashivnagar/luxury-events" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  Sadashivnagar Private Events
+                </Link>
+              </li>
+              <li>
+                <Link href="/locations/lavelle-road/boutique-events" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  Lavelle Road Soirees
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-gray-900 mb-6 uppercase tracking-wider text-xs sm:text-sm">Contact & Booking</h4>
+            <ul className="space-y-4 text-sm">
+              <li>
+                <Link href="/create-your-party" className="inline-block text-brand font-bold hover:underline transition-all">
+                  Build Your Party Package →
+                </Link>
+              </li>
+              <li>
+                <a href="https://play.google.com/store/apps/details?id=com.localzi.nxtmeal&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-brand font-medium transition-colors">
+                  Download Mobile App
+                </a>
+              </li>
+              <li className="flex items-center gap-3 text-gray-500 pt-2">
+                <Phone size={18} className="text-brand shrink-0" />
                 <a href={`tel:${WHATSAPP_DISPLAY_NUMBER.replace(/\s+/g, '')}`} className="font-medium hover:text-brand transition-colors">
                   {WHATSAPP_DISPLAY_NUMBER}
                 </a>
               </li>
               <li className="flex items-center gap-3 text-gray-500">
-                <div className="w-4 h-4 rounded-full bg-green-500 animate-pulse mt-1 shrink-0" />
-                <span className="font-medium">Available in Bangalore</span>
+                <div className="w-3.5 h-3.5 rounded-full bg-green-500 animate-pulse shrink-0" />
+                <span className="font-medium">Active Across Bangalore</span>
               </li>
             </ul>
           </div>
