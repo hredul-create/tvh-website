@@ -4,18 +4,19 @@ import { WHATSAPP_DISPLAY_NUMBER } from "@/lib/whatsapp";
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-black/10 pt-20 pb-10 relative z-10 mt-20">
+    <footer className="bg-white border-t border-black/10 pt-12 pb-8 relative z-10 mt-12">
       <div className="container mx-auto px-6 max-w-7xl">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-10">
           
           <div>
-            <Link href="/" className="flex items-center gap-3 mb-6 inline-flex group">
-              <div className="w-10 h-10 bg-brand text-white font-bold text-xl flex items-center justify-center rounded-xl shadow-md group-hover:scale-105 transition-transform">
-                T
-              </div>
-              <span className="font-bold text-xl text-gray-900 tracking-tight">The Vibe House</span>
+            <Link href="/" className="inline-block mb-4 group">
+              <img 
+                src="/logo-footer.png?v=20261118_v3" 
+                alt="The Vibe House - House Party Partner" 
+                className="w-32 sm:w-36 md:w-40 h-auto object-contain group-hover:scale-105 transition-transform"
+              />
             </Link>
-            <p className="text-gray-500 mb-6 font-medium leading-relaxed">
+            <p className="text-gray-500 text-sm mb-4 font-medium leading-relaxed">
               Powered by NxtMeal.<br />
               Event management reimagined for the modern host.
             </p>
@@ -25,16 +26,16 @@ export default function Footer() {
                 target="_blank" 
                 rel="noopener noreferrer"
                 aria-label="Follow The Vibe House on Instagram"
-                className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-gray-600 hover:bg-brand hover:text-white transition-colors shadow-sm border border-gray-100"
+                className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-gray-600 hover:bg-brand hover:text-white transition-colors shadow-sm border border-gray-100"
               >
-                <Instagram size={20} />
+                <Instagram size={18} />
               </a>
             </div>
           </div>
 
           <div>
-            <h4 className="font-bold text-gray-900 mb-6 uppercase tracking-wider text-xs sm:text-sm">Party Services</h4>
-            <ul className="space-y-2.5 text-sm">
+            <h4 className="font-bold text-gray-900 mb-4 uppercase tracking-wider text-xs sm:text-sm">Party Services</h4>
+            <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/house-party-planner-bangalore" className="text-gray-500 hover:text-brand font-medium transition-colors">
                   House Party Planners
@@ -74,8 +75,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold text-gray-900 mb-6 uppercase tracking-wider text-xs sm:text-sm">Bangalore Localities</h4>
-            <ul className="space-y-2.5 text-sm">
+            <h4 className="font-bold text-gray-900 mb-4 uppercase tracking-wider text-xs sm:text-sm">Bangalore Localities</h4>
+            <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/locations/indiranagar/house-party-planner" className="text-gray-500 hover:text-brand font-medium transition-colors">
                   Indiranagar Party Planners
@@ -115,8 +116,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold text-gray-900 mb-6 uppercase tracking-wider text-xs sm:text-sm">Contact & Booking</h4>
-            <ul className="space-y-4 text-sm">
+            <h4 className="font-bold text-gray-900 mb-4 uppercase tracking-wider text-xs sm:text-sm">Contact & Booking</h4>
+            <ul className="space-y-3 text-sm">
               <li>
                 <Link href="/create-your-party" className="inline-block text-brand font-bold hover:underline transition-all">
                   Build Your Party Package →
@@ -127,21 +128,21 @@ export default function Footer() {
                   Download Mobile App
                 </a>
               </li>
-              <li className="flex items-center gap-3 text-gray-500 pt-2">
-                <Phone size={18} className="text-brand shrink-0" />
+              <li className="flex items-center gap-3 text-gray-500 pt-1">
+                <Phone size={16} className="text-brand shrink-0" />
                 <a href={`tel:${WHATSAPP_DISPLAY_NUMBER.replace(/\s+/g, '')}`} className="font-medium hover:text-brand transition-colors">
                   {WHATSAPP_DISPLAY_NUMBER}
                 </a>
               </li>
               <li className="flex items-center gap-3 text-gray-500">
-                <div className="w-3.5 h-3.5 rounded-full bg-green-500 animate-pulse shrink-0" />
+                <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse shrink-0" />
                 <span className="font-medium">Active Across Bangalore</span>
               </li>
             </ul>
           </div>
         </div>
         
-        <div className="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="pt-6 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-gray-400 text-sm font-medium">© {new Date().getFullYear()} The Vibe House. All rights reserved.</p>
           <p className="text-gray-400 text-sm font-medium flex items-center gap-1">
             Made with <span className="text-brand">♥</span> in Bangalore

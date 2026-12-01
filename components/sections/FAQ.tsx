@@ -27,10 +27,21 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-24 relative transparent">
+    <section id="faq" className="py-24 relative transparent overflow-hidden">
+      {/* Crisp Dotted Background Grid with Center Spotlight Gradient Mask */}
+      <div 
+        className="hero-dot-grid absolute inset-0 pointer-events-none z-0" 
+        style={{
+          maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.15) 75%, transparent 90%)",
+          WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.15) 75%, transparent 90%)"
+        }}
+      />
+
       <div className="container mx-auto px-6 max-w-4xl relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">Got questions?</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium text-white mb-4 tracking-[-0.03em]">
+            Got <span className="font-serif italic font-normal text-brand-perk">Questions?</span>
+          </h2>
           <p className="text-xl text-white/70">Everything you need to know about the TVH experience.</p>
         </div>
 
@@ -48,7 +59,7 @@ export default function FAQ() {
                 className="w-full px-8 py-6 flex items-center justify-between text-left focus:outline-none"
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
               >
-                <span className="font-black text-xl text-text-main group-hover:text-brand transition-colors">{faq.question}</span>
+                <span className="font-medium text-lg sm:text-xl text-text-main group-hover:text-brand transition-colors tracking-tight">{faq.question}</span>
                 <span className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 shadow-sm ${openIndex === i ? 'bg-gradient-to-r from-brand-accent to-brand text-white shadow-neon-pink' : 'bg-white/80 text-brand'}`}>
                   {openIndex === i ? <Minus size={20} strokeWidth={3} /> : <Plus size={20} strokeWidth={3} />}
                 </span>

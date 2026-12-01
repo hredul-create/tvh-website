@@ -20,8 +20,413 @@
       radial-gradient(circle at center, rgba(20, 20, 24, 1) 0%, transparent 100%);
     background-attachment: fixed;
     color: #F5F5EB;
+    transition: background-color 0.3s ease, color 0.3s ease;
     @apply antialiased selection:bg-brand-perk selection:text-brand;
   }
+}
+
+/* ======================================================== */
+/* LIGHT MODE (WHITE MODE) OVERRIDES                        */
+/* ======================================================== */
+html.light body {
+  background-color: #F8F9FA !important;
+  background-image: 
+    radial-gradient(ellipse at top left, rgba(238, 242, 246, 0.95) 0%, transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(245, 248, 240, 0.95) 0%, transparent 60%),
+    radial-gradient(circle at center, #FFFFFF 0%, transparent 100%) !important;
+  color: #14140F !important;
+}
+
+/* Light Mode: Text Colors */
+html.light .text-white {
+  color: #14140F !important;
+}
+html.light .text-white\/90 {
+  color: rgba(20, 20, 15, 0.92) !important;
+}
+html.light .text-white\/80 {
+  color: rgba(20, 20, 15, 0.82) !important;
+}
+html.light .text-white\/75 {
+  color: rgba(20, 20, 15, 0.78) !important;
+}
+html.light .text-white\/70 {
+  color: rgba(20, 20, 15, 0.72) !important;
+}
+html.light .text-white\/60 {
+  color: rgba(20, 20, 15, 0.62) !important;
+}
+html.light .text-white\/50 {
+  color: rgba(20, 20, 15, 0.52) !important;
+}
+html.light .text-white\/40 {
+  color: rgba(20, 20, 15, 0.45) !important;
+}
+html.light .text-white\/30 {
+  color: rgba(20, 20, 15, 0.35) !important;
+}
+html.light .text-white\/20 {
+  color: rgba(20, 20, 15, 0.22) !important;
+}
+html.light .text-white\/10 {
+  color: rgba(20, 20, 15, 0.12) !important;
+}
+
+/* High contrast accent green for text headings on light backgrounds */
+html.light .text-brand-perk {
+  color: #4D7C0F !important;
+}
+
+/* Retain white text on items with solid dark backgrounds or buttons */
+html.light .bg-black .text-white,
+html.light .bg-\[\#14140F\] .text-white,
+html.light .bg-brand .text-white,
+html.light .bg-red-500 .text-white,
+html.light .bg-red-600 .text-white,
+html.light .bg-\[\#FF4545\] .text-white,
+html.light .btn-dark .text-white,
+html.light [data-preserve-dark],
+html.light [data-preserve-dark] .text-white,
+html.light [data-preserve-dark] .text-white\/90,
+html.light [data-preserve-dark] .text-white\/80,
+html.light [data-preserve-dark] .text-white\/70,
+html.light [data-preserve-dark] p,
+html.light [data-preserve-dark] h1,
+html.light [data-preserve-dark] h2,
+html.light [data-preserve-dark] h3,
+html.light [data-preserve-dark] span,
+html.light [data-preserve-dark] div,
+html.light #app,
+html.light #app h2,
+html.light #app p,
+html.light #app span,
+html.light #app div {
+  color: #FFFFFF !important;
+}
+
+html.light [data-preserve-dark] .text-brand-perk,
+html.light #app .text-brand-perk {
+  color: #BEFF50 !important;
+}
+
+html.light [data-preserve-dark] .bg-white\/10,
+html.light [data-preserve-dark] .bg-white\/5,
+html.light #app .bg-white\/10,
+html.light #app .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: none !important;
+}
+
+html.light #app a.bg-white {
+  background-color: #FFFFFF !important;
+}
+
+html.light #app a.bg-white * {
+  color: #14140F !important;
+}
+
+html.light #app a.bg-white .text-gray-500 {
+  color: #6B7280 !important;
+}
+
+/* Light Mode: Keep lime buttons vivid with black text & add crisp stroke for contrast on white */
+html.light .bg-brand-perk {
+  background-color: #BEFF50 !important;
+  border: 1px solid rgba(20, 20, 15, 0.25) !important;
+}
+
+html.light .bg-brand-perk * {
+  color: #14140F !important;
+}
+
+html.light button.bg-brand-perk,
+html.light a.bg-brand-perk,
+html.light .btn-primary,
+html.light [role="button"].bg-brand-perk {
+  border: 1.5px solid rgba(20, 20, 15, 0.38) !important;
+  box-shadow: 0 4px 14px rgba(20, 20, 15, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+html.light button.bg-brand-perk:hover,
+html.light a.bg-brand-perk:hover,
+html.light [role="button"].bg-brand-perk:hover {
+  border-color: #14140F !important;
+  box-shadow: 0 8px 24px rgba(20, 20, 15, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Light Mode: Cards and Surfaces with Multi-Stage Drop Shadows */
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.06\],
+html.light .bg-white\/\[0\.08\],
+html.light .bg-white\/5,
+html.light .bg-white\/10 {
+  background-color: #FFFFFF !important;
+  border-color: rgba(20, 20, 15, 0.09) !important;
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.03),
+    0 6px 18px -3px rgba(20, 20, 15, 0.07),
+    0 18px 40px -8px rgba(20, 20, 15, 0.1) !important;
+}
+
+html.light .bg-white\/\[0\.04\]:hover,
+html.light .bg-white\/\[0\.06\]:hover,
+html.light .bg-white\/\[0\.08\]:hover,
+html.light .bg-white\/5:hover,
+html.light .bg-white\/10:hover {
+  background-color: #FFFFFF !important;
+  border-color: rgba(20, 20, 15, 0.15) !important;
+  box-shadow: 
+    0 2px 6px rgba(0, 0, 0, 0.04),
+    0 12px 30px -4px rgba(20, 20, 15, 0.1),
+    0 28px 60px -10px rgba(20, 20, 15, 0.14) !important;
+}
+
+/* Specific Drop Shadows for Hero Promo Cards & 3D Objects in Light Mode */
+html.light #quick-promo .aspect-square {
+  background-color: #FFFFFF !important;
+  border: 1px solid rgba(20, 20, 15, 0.09) !important;
+  box-shadow: 
+    0 2px 5px rgba(0, 0, 0, 0.02),
+    0 8px 24px -4px rgba(20, 20, 15, 0.07),
+    0 24px 48px -10px rgba(20, 20, 15, 0.12) !important;
+}
+
+html.light #quick-promo .aspect-square:hover {
+  border-color: rgba(77, 124, 15, 0.3) !important;
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.03),
+    0 16px 36px -4px rgba(20, 20, 15, 0.11),
+    0 36px 68px -12px rgba(20, 20, 15, 0.16) !important;
+}
+
+/* Softer, warm photographic ground drop-shadows on 3D elements in Light Mode */
+html.light #quick-promo img {
+  filter: drop-shadow(0 14px 22px rgba(20, 20, 15, 0.12)) drop-shadow(0 4px 8px rgba(20, 20, 15, 0.06)) !important;
+}
+
+/* Crisp button elevation with soft contact shadow in Light Mode */
+html.light #quick-promo .rounded-full.border {
+  background-color: #FFFFFF !important;
+  border-color: rgba(20, 20, 15, 0.12) !important;
+  color: #15803D !important;
+  box-shadow: 0 4px 12px rgba(20, 20, 15, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.light #quick-promo .group:hover .rounded-full.border {
+  background-color: #BEFF50 !important;
+  color: #14140F !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 20px rgba(190, 255, 80, 0.45) !important;
+}
+
+/* Remove harsh dark-mode neon glows from text in Light Mode */
+html.light .drop-shadow-\[0_0_25px_rgba\(190\,255\,80\,0\.35\)\] {
+  filter: none !important;
+}
+
+/* ==========================================================================
+   Hero Ambient Scrims: Dark Mode (Default) & Light Mode (Full-Bleed, Zero Box)
+   ========================================================================== */
+/* Clean Hero styles & LineaDS Dot Matrix Grid */
+.hero-dot-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='1.1' fill='%2314140F' fill-opacity='0.16'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-position: center top;
+}
+
+html.dark .hero-dot-grid,
+[data-preserve-dark="true"] .hero-dot-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='1.1' fill='%23FFFFFF' fill-opacity='0.14'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-position: center top;
+}
+
+/* ==========================================================================
+   Gallery Vertical Parallax Marquee Animations
+   Column 1: Moving UP
+   Column 2: Moving DOWN
+   Column 3: Moving UP
+   ========================================================================== */
+@keyframes gallery-marquee-up {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes gallery-marquee-down {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-gallery-up-1 {
+  animation: gallery-marquee-up 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-gallery-down {
+  animation: gallery-marquee-down 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-gallery-up-2 {
+  animation: gallery-marquee-up 26s linear infinite;
+  will-change: transform;
+}
+
+/* Pause animation on hover so users can browse photos comfortably */
+.gallery-marquee-viewport:hover .animate-gallery-up-1,
+.gallery-marquee-viewport:hover .animate-gallery-down,
+.gallery-marquee-viewport:hover .animate-gallery-up-2 {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gallery-up-1,
+  .animate-gallery-down,
+  .animate-gallery-up-2 {
+    animation: none !important;
+  }
+}
+
+
+
+/* Dark surface wrappers turn into crisp clean white surfaces in light mode */
+html.light .bg-\[\#0F0F12\],
+html.light .bg-\[\#141419\],
+html.light .bg-\[\#16161F\],
+html.light .bg-\[\#161618\],
+html.light .bg-\[\#16161B\],
+html.light .bg-\[\#16161D\],
+html.light .bg-\[\#141414\],
+html.light .bg-\[\#141412\],
+html.light .bg-\[\#181816\],
+html.light .bg-\[\#121210\],
+html.light .bg-\[\#1E1E26\],
+html.light .bg-\[\#1E1E24\],
+html.light .bg-\[\#111111\],
+html.light .from-\[\#161614\]\/90,
+html.light .from-\[\#181816\],
+html.light .from-\[\#141419\],
+html.light .from-\[\#222E14\]\/80 {
+  background-image: none !important;
+  background-color: #FFFFFF !important;
+  border-color: rgba(20, 20, 15, 0.08) !important;
+}
+
+html.light .bg-\[\#0a0a0c\],
+html.light .bg-\[\#09090b\] {
+  background-color: transparent !important;
+}
+
+/* ==========================================================================
+   Light Mode: Value Comparison / Why Us Difference Section
+   ========================================================================== */
+
+/* Value Comparison Pillar Enhancements in Light Mode */
+html.light [data-section="value-comparison"] .bg-gradient-to-b.from-\[\#FCFDF8\] {
+  background: linear-gradient(180deg, #FAFCF2 0%, #FFFFFF 50%, #F3FAEA 100%) !important;
+  border-color: #A3E635 !important;
+  box-shadow: 0 20px 45px -10px rgba(77, 124, 15, 0.14), 0 4px 12px -2px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* 4 Core Value Cards */
+html.light [data-section="value-comparison"] .bg-\[\#141412\]\/80 {
+  background-color: #FFFFFF !important;
+  border-color: rgba(20, 20, 15, 0.08) !important;
+  box-shadow: 0 6px 25px -4px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.02) !important;
+}
+
+html.light [data-section="value-comparison"] .bg-\[\#141412\]\/80:hover {
+  border-color: rgba(22, 163, 74, 0.35) !important;
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.09) !important;
+}
+
+html.light [data-section="value-comparison"] .bg-\[\#141412\]\/80 h3 {
+  color: #14140F !important;
+}
+
+html.light [data-section="value-comparison"] .bg-\[\#141412\]\/80 p {
+  color: #4B5563 !important;
+}
+
+html.light [data-section="value-comparison"] .bg-\[\#141412\]\/80 .w-12,
+html.light [data-section="value-comparison"] .bg-\[\#141412\]\/80 .w-14 {
+  background-color: #F0FDF4 !important;
+  border-color: #BBF7D0 !important;
+  color: #15803D !important;
+}
+
+/* Expert Bottom Card */
+html.light .bg-black\/85 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(20, 20, 15, 0.1) !important;
+  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light .bg-black\/85 .text-white {
+  color: #14140F !important;
+}
+
+html.light .bg-black\/85 .text-white\/60 {
+  color: #64748B !important;
+}
+
+/* Header navbar in Light Mode */
+html.light header.bg-\[\#1A1A1A\]\/95,
+html.light header.bg-\[\#141419\]\/90 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(20, 20, 15, 0.08) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Light Mode: Borders */
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/20,
+html.light .border-white\/25,
+html.light .border-white\/30,
+html.light .border-white\/40 {
+  border-color: rgba(20, 20, 15, 0.1) !important;
+}
+
+/* Inputs and controls in Light Mode */
+html.light input[type="text"],
+html.light input[type="number"],
+html.light input[type="email"],
+html.light input[type="tel"],
+html.light select,
+html.light textarea {
+  background-color: #FFFFFF !important;
+  color: #14140F !important;
+  border-color: rgba(20, 20, 15, 0.16) !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: rgba(20, 20, 15, 0.45) !important;
+}
+
+/* Modals & Dialogs in Light Mode */
+html.light .modal-surface {
+  background-color: #FFFFFF !important;
+  color: #14140F !important;
+  border-color: rgba(20, 20, 15, 0.1) !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Keep modal dark backdrop */
+html.light .fixed.inset-0.bg-black\/70,
+html.light .fixed.inset-0.bg-black\/80,
+html.light .fixed.inset-0.bg-black\/90 {
+  background-color: rgba(0, 0, 0, 0.65) !important;
 }
 
 @layer utilities {
@@ -34,3 +439,13 @@
 .solid-panel {
   @apply bg-white rounded-[2rem] border border-[#14140F]/10 shadow-clean;
 }
+
+/* Expert cutout image drop shadow */
+html.light .expert-cutout-shadow {
+  filter: drop-shadow(0 14px 22px rgba(20, 20, 15, 0.08)) drop-shadow(0 3px 6px rgba(20, 20, 15, 0.03)) !important;
+}
+
+html:not(.light) .expert-cutout-shadow {
+  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.75)) !important;
+}
+

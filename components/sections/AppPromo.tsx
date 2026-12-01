@@ -16,8 +16,15 @@ const SplinePhone = dynamic(() => import("../SplinePhone"), {
 
 export default function AppPromo() {
   return (
-    <section id="app" className="py-24 bg-brand relative overflow-hidden">
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none" />
+    <section id="app" className="py-24 bg-brand relative overflow-hidden" data-preserve-dark="true">
+      {/* Crisp Dotted Background Grid with Center Spotlight Gradient Mask */}
+      <div 
+        className="hero-dot-grid absolute inset-0 pointer-events-none z-0" 
+        style={{
+          maskImage: "radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.15) 75%, transparent 90%)",
+          WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.15) 75%, transparent 90%)"
+        }}
+      />
       
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -29,12 +36,12 @@ export default function AppPromo() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-block px-4 py-1.5 rounded-full bg-white/10 text-white font-medium text-sm mb-6 border border-white/20">
-              📱 NOW AVAILABLE ON iOS & ANDROID
+            <div className="inline-block px-4 py-1.5 rounded-full bg-white/10 text-white font-medium text-sm mb-6 border border-white/20 backdrop-blur-md">
+              <span>📱 NOW AVAILABLE ON iOS &amp; ANDROID</span>
             </div>
             
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight tracking-tight">
-              Manage your entire event from your pocket.
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium text-white mb-6 leading-tight tracking-[-0.03em]">
+              Manage your entire event <span className="font-serif italic font-normal text-brand-perk">from your pocket.</span>
             </h2>
             
             <p className="text-lg text-white/80 mb-8 leading-relaxed max-w-lg">

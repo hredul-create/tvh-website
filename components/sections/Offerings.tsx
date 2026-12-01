@@ -117,9 +117,9 @@ export default function Offerings() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.08] mb-5"
+            className="text-3xl sm:text-4xl md:text-5xl font-medium text-white tracking-[-0.03em] leading-tight mb-4"
           >
-            Real Parties. <span className="text-brand-perk drop-shadow-[0_0_25px_rgba(190,255,80,0.35)]">Real Experiences.</span>
+            Real Parties. <span className="font-serif italic font-normal text-brand-perk">Real Experiences.</span>
           </motion.h2>
 
           <motion.p

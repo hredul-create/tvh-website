@@ -1,7 +1,23 @@
 import type { Metadata } from "next";
+import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import { ThemeProvider } from "@/components/ThemeProvider";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://thevibehouse.in"),
@@ -152,23 +168,46 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="geo.region" content="IN-KA" />
         <meta name="geo.placename" content="Bengaluru" />
         <meta name="geo.position" content="12.9716;77.5946" />
         <meta name="ICBM" content="12.9716, 77.5946" />
         <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var params = new URLSearchParams(window.location.search);
+                  var urlTheme = params.get('theme');
+                  var saved = (urlTheme === 'light' || urlTheme === 'dark') ? urlTheme : localStorage.getItem('tvh-theme');
+                  var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+                  if (urlTheme && (urlTheme === 'light' || urlTheme === 'dark')) {
+                    localStorage.setItem('tvh-theme', urlTheme);
+                  }
+                  document.documentElement.classList.remove('light', 'dark');
+                  document.documentElement.classList.add(theme);
+                  document.documentElement.setAttribute('data-theme', theme);
+                  document.documentElement.style.colorScheme = theme;
+                } catch(e) {}
+              })();
+            `,
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }}
         />
       </head>
-      <body className="font-sans antialiased text-text-main selection:bg-brand-accent/20">
-        <div className="relative z-0">
-          <Navbar />
-          {children}
-          <FloatingWhatsApp />
-        </div>
+      <body className={`${inter.variable} ${instrumentSerif.variable} font-sans antialiased text-text-main selection:bg-brand-accent/20`}>
+        <ThemeProvider>
+          <div className="relative z-0">
+            <Navbar />
+            {children}
+            <FloatingWhatsApp />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );

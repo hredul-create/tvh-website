@@ -1,4 +1,5 @@
 import Hero from "@/components/sections/Hero";
+import HeroPromoCards from "@/components/sections/HeroPromoCards";
 import Offerings from "@/components/sections/Offerings";
 import ValueComparison from "@/components/sections/ValueComparison";
 import Packages from "@/components/sections/Packages";
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-transparent">
       <Hero />
+      <HeroPromoCards />
       <Offerings />
       <Packages />
       <ValueComparison />

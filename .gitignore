@@ -8,3 +8,4 @@ public/Testimonial 3.mp4
 public/testimonial-3.mp4
 .vercel
 .env*
+*.tsbuildinfo
