@@ -90,10 +90,12 @@ html.light [data-preserve-dark] .text-white,
 html.light [data-preserve-dark] .text-white\/90,
 html.light [data-preserve-dark] .text-white\/80,
 html.light [data-preserve-dark] .text-white\/70,
+html.light [data-preserve-dark] .text-white\/60,
 html.light [data-preserve-dark] p,
 html.light [data-preserve-dark] h1,
 html.light [data-preserve-dark] h2,
 html.light [data-preserve-dark] h3,
+html.light [data-preserve-dark] h5,
 html.light [data-preserve-dark] span,
 html.light [data-preserve-dark] div,
 html.light #app,
@@ -164,9 +166,8 @@ html.light .bg-white\/10 {
   background-color: #FFFFFF !important;
   border-color: rgba(20, 20, 15, 0.09) !important;
   box-shadow: 
-    0 1px 3px rgba(0, 0, 0, 0.03),
-    0 6px 18px -3px rgba(20, 20, 15, 0.07),
-    0 18px 40px -8px rgba(20, 20, 15, 0.1) !important;
+    0 1px 3px rgba(0, 0, 0, 0.02),
+    0 4px 12px -2px rgba(20, 20, 15, 0.05) !important;
 }
 
 html.light .bg-white\/\[0\.04\]:hover,
@@ -175,11 +176,10 @@ html.light .bg-white\/\[0\.08\]:hover,
 html.light .bg-white\/5:hover,
 html.light .bg-white\/10:hover {
   background-color: #FFFFFF !important;
-  border-color: rgba(20, 20, 15, 0.15) !important;
+  border-color: rgba(20, 20, 15, 0.14) !important;
   box-shadow: 
-    0 2px 6px rgba(0, 0, 0, 0.04),
-    0 12px 30px -4px rgba(20, 20, 15, 0.1),
-    0 28px 60px -10px rgba(20, 20, 15, 0.14) !important;
+    0 2px 6px rgba(0, 0, 0, 0.03),
+    0 8px 20px -4px rgba(20, 20, 15, 0.08) !important;
 }
 
 /* Specific Drop Shadows for Hero Promo Cards & 3D Objects in Light Mode */
@@ -300,15 +300,28 @@ html.dark .hero-dot-grid,
 
 /* Dark surface wrappers turn into crisp clean white surfaces in light mode */
 html.light .bg-\[\#0F0F12\],
+html.light .bg-\[\#0C0C0B\],
+html.light .bg-\[\#0C0C0B\]\/90,
 html.light .bg-\[\#141419\],
+html.light .bg-\[\#141419\]\/90,
+html.light .bg-\[\#141419\]\/95,
+html.light .bg-\[\#14141B\],
+html.light .bg-\[\#141413\],
+html.light .bg-\[\#101015\],
+html.light .bg-\[\#101016\]\/95,
 html.light .bg-\[\#16161F\],
 html.light .bg-\[\#161618\],
 html.light .bg-\[\#16161B\],
+html.light .bg-\[\#16161B\]\/70,
 html.light .bg-\[\#16161D\],
+html.light .bg-\[\#161622\],
+html.light .bg-\[\#1B1B26\],
 html.light .bg-\[\#141414\],
 html.light .bg-\[\#141412\],
+html.light .bg-\[\#141412\]\/95,
 html.light .bg-\[\#181816\],
 html.light .bg-\[\#121210\],
+html.light .bg-\[\#1A1A1A\],
 html.light .bg-\[\#1E1E26\],
 html.light .bg-\[\#1E1E24\],
 html.light .bg-\[\#111111\],
@@ -403,6 +416,7 @@ html.light input[type="number"],
 html.light input[type="email"],
 html.light input[type="tel"],
 html.light select,
+html.light select option,
 html.light textarea {
   background-color: #FFFFFF !important;
   color: #14140F !important;

@@ -65,36 +65,36 @@ export const CATEGORIES = [
     id: "all", 
     label: "All", 
     icon: LayoutGrid, 
-    bg: "bg-white/[0.08] text-white border border-white/20",
-    activeRing: "ring-2 ring-brand-perk shadow-[0_0_20px_rgba(190,255,80,0.3)] text-brand-perk" 
+    bg: "bg-[#BEFF50]/20 dark:bg-[#BEFF50]/15 text-[#4D7C0F] dark:text-brand-perk border border-[#4D7C0F]/25 dark:border-brand-perk/30",
+    activeRing: "ring-2 ring-[#4D7C0F] dark:ring-brand-perk shadow-[0_0_20px_rgba(190,255,80,0.35)]" 
   },
   { 
     id: "buffet", 
     label: "Food", 
     icon: Utensils, 
-    bg: "bg-[#FF8C5F]/15 text-[#FF8C5F] border border-[#FF8C5F]/30",
+    bg: "bg-[#FF8C5F]/15 text-[#EA580C] dark:text-[#FF8C5F] border border-[#FF8C5F]/35",
     activeRing: "ring-2 ring-[#FF8C5F] shadow-[0_0_20px_rgba(255,140,95,0.35)]" 
   },
   { 
     id: "decor", 
     label: "Décor", 
     icon: Palette, 
-    bg: "bg-[#C8A0FF]/15 text-[#C8A0FF] border border-[#C8A0FF]/30",
+    bg: "bg-[#C8A0FF]/15 text-[#7C3AED] dark:text-[#C8A0FF] border border-[#C8A0FF]/35",
     activeRing: "ring-2 ring-[#C8A0FF] shadow-[0_0_20px_rgba(200,160,255,0.35)]" 
   },
   { 
     id: "cakes", 
     label: "Cakes", 
     icon: Cake, 
-    bg: "bg-[#FAB9FA]/15 text-[#FAB9FA] border border-[#FAB9FA]/30",
-    activeRing: "ring-2 ring-[#FAB9FA] shadow-[0_0_20px_rgba(250,185,250,0.35)]" 
+    bg: "bg-[#FAB9FA]/20 text-[#C026D3] dark:text-[#FAB9FA] border border-[#FAB9FA]/45",
+    activeRing: "ring-2 ring-[#C026D3] dark:ring-[#FAB9FA] shadow-[0_0_20px_rgba(250,185,250,0.4)]" 
   },
   { 
     id: "photo", 
     label: "Photo & video", 
     icon: Camera, 
-    bg: "bg-white/[0.08] text-white/80 border border-white/20",
-    activeRing: "ring-2 ring-white shadow-[0_0_20px_rgba(255,255,255,0.35)]" 
+    bg: "bg-[#82DCFA]/20 dark:bg-[#82DCFA]/15 text-[#0284C7] dark:text-[#82DCFA] border border-[#0284C7]/30 dark:border-[#82DCFA]/35",
+    activeRing: "ring-2 ring-[#0284C7] dark:ring-[#82DCFA] shadow-[0_0_20px_rgba(130,220,250,0.4)]" 
   },
 ] as const;
 
@@ -999,18 +999,9 @@ export default function Event360Client() {
     return items;
   }, [selectedCategory, filterType, searchQuery]);
 
-  // Smooth scroll to category
-  const scrollToCategory = (catId: string) => {
+  // Select category without jumping scroll position past the top items
+  const selectCategory = (catId: string) => {
     setSelectedCategory(catId);
-    if (catId === "all") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    const elem = document.getElementById(`section-${catId}`);
-    if (elem) {
-      const topOffset = elem.getBoundingClientRect().top + window.scrollY - 110;
-      window.scrollTo({ top: topOffset, behavior: "smooth" });
-    }
   };
 
   // WhatsApp order dispatch
@@ -1056,6 +1047,76 @@ _Please send me the itemised quotation and confirm team availability for Bangalo
     const encoded = encodeURIComponent(message);
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, "_blank");
   };
+
+  const renderCartItemCard = (item: (typeof cartItems)[number], closeDrawerOnInspect = false) => (
+    <div
+      key={item.id}
+      className="rounded-2xl p-3.5 bg-[#FAFAFA] dark:bg-white/[0.04] border border-[#14140F]/10 dark:border-white/10 hover:border-brand-perk/40 !shadow-none transition-colors"
+    >
+      <div className="flex items-start gap-3">
+        {/* Thumbnail */}
+        <button
+          type="button"
+          onClick={() => {
+            if (closeDrawerOnInspect) setIsDrawerOpen(false);
+            openDetailsModal(item);
+          }}
+          className="w-16 h-16 rounded-xl relative overflow-hidden shrink-0 border border-[#14140F]/10 dark:border-white/15 cursor-pointer group"
+          style={{ backgroundColor: item.bgTint }}
+          title={`View ${item.title}`}
+        >
+          <Image
+            src={item.image}
+            alt={item.title}
+            fill
+            unoptimized
+            className="object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        </button>
+
+        {/* Title, Price & Specs */}
+        <div className="flex-1 min-w-0">
+          <h4 className="font-bold text-[13px] sm:text-sm text-[#14140F] dark:text-white leading-snug line-clamp-2">
+            {item.title}
+          </h4>
+          <p className="text-xs font-extrabold text-[#4D7C0F] dark:text-brand-perk mt-0.5">
+            {item.priceText}
+          </p>
+          <p className="text-[11px] text-[#4B5563] dark:text-white/60 line-clamp-1 mt-0.5 font-medium">
+            {item.customisationNote || item.vendor}
+          </p>
+        </div>
+      </div>
+
+      {/* Footer Strip: Quote Status + Prominent Remove Button */}
+      <div className="mt-3 pt-2.5 border-t border-[#14140F]/[0.08] dark:border-white/10 flex items-center justify-between gap-2">
+        <span
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${
+            item.tagType === "fixed"
+              ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
+              : "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25"
+          }`}
+        >
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              item.tagType === "fixed" ? "bg-emerald-500" : "bg-amber-500"
+            }`}
+          />
+          {item.tagType === "fixed" ? "Fixed price" : "Quote pending"}
+        </span>
+
+        <button
+          type="button"
+          onClick={() => removeCartItem(item.id)}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 hover:border-red-500/45 text-red-600 dark:text-red-400 text-[11px] font-bold transition-all cursor-pointer active:scale-95"
+          aria-label={`Remove ${item.title} from cart`}
+        >
+          <Trash2 className="w-3.5 h-3.5 shrink-0" />
+          <span>Remove</span>
+        </button>
+      </div>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-[#0F0F12] text-white font-sans antialiased selection:bg-brand-perk selection:text-[#0F0F12] relative overflow-hidden">
@@ -1174,7 +1235,7 @@ _Please send me the itemised quotation and confirm team availability for Bangalo
               return (
                 <button
                   key={cat.id}
-                  onClick={() => scrollToCategory(cat.id)}
+                  onClick={() => selectCategory(cat.id)}
                   className="flex flex-col items-center gap-2 group focus:outline-none p-1.5"
                 >
                   <div
@@ -1275,7 +1336,7 @@ _Please send me the itemised quotation and confirm team availability for Bangalo
                         <div
                           key={item.id}
                           onClick={() => openDetailsModal(item)}
-                          className="flex flex-col group bg-white/[0.03] hover:bg-white/[0.06] rounded-2xl p-3 border border-white/10 hover:border-white/30 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.3)] cursor-pointer"
+                          className="flex flex-col group bg-white dark:bg-white/[0.03] hover:bg-[#FAFAFA] dark:hover:bg-white/[0.06] rounded-2xl p-3 border border-[#14140F]/10 dark:border-white/10 hover:border-[#14140F]/20 dark:hover:border-white/30 transition-all duration-300 shadow-[0_2px_10px_rgba(20,20,15,0.06)] hover:shadow-[0_6px_16px_rgba(20,20,15,0.09)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.3)] cursor-pointer"
                         >
                           {/* Card Image Container */}
                           <div
@@ -1367,7 +1428,7 @@ _Please send me the itemised quotation and confirm team availability for Bangalo
             className="hidden lg:block lg:col-span-4 sticky top-24 space-y-6"
           >
             {/* 1. Party Cart Box */}
-            <div className="bg-[#16161B] rounded-2xl border border-white/10 p-5 shadow-[0_12px_40px_rgba(0,0,0,0.5)] space-y-4">
+            <div className="bg-[#16161B] rounded-2xl border border-white/10 p-5 shadow-[0_2px_8px_rgba(20,20,15,0.04)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.45)] space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-white/10">
                 <h3 className="font-black text-base text-white tracking-tight">Party cart</h3>
                 <span className="text-xs text-brand-perk font-bold">
@@ -1384,52 +1445,8 @@ _Please send me the itemised quotation and confirm team availability for Bangalo
                   </p>
                 </div>
               ) : (
-                <div className="space-y-3 max-h-[380px] overflow-y-auto pr-1 scrollbar-thin">
-                  {cartItems.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex items-start justify-between gap-3 p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-brand-perk/30 transition-colors shadow-sm"
-                    >
-                      {/* Thumbnail with category pastel background */}
-                      <div
-                        className="w-14 h-14 rounded-xl relative overflow-hidden shrink-0 border border-white/15 shadow-sm"
-                        style={{ backgroundColor: item.bgTint }}
-                      >
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          unoptimized
-                          className="object-cover"
-                        />
-                      </div>
-
-                      {/* Item Details */}
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-1.5">
-                          <h4 className="font-bold text-xs sm:text-sm text-white truncate">
-                            {item.title}
-                          </h4>
-                          <button
-                            onClick={() => removeCartItem(item.id)}
-                            className="text-xs text-white/40 hover:text-red-400 transition-colors shrink-0 cursor-pointer"
-                          >
-                            Remove
-                          </button>
-                        </div>
-
-                        {/* Specs note */}
-                        <p className="text-xs text-white/60 line-clamp-1 mt-0.5 font-medium">
-                          {item.customisationNote || item.vendor}
-                        </p>
-
-                        {/* Status Note */}
-                        <p className="text-[11px] text-amber-400 font-semibold mt-0.5">
-                          {item.tagType === "fixed" ? "Fixed price item" : "Custom request · Quote pending"}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
+                <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1 scrollbar-thin">
+                  {cartItems.map((item) => renderCartItemCard(item, false))}
                 </div>
               )}
 
@@ -1560,38 +1577,7 @@ _Please send me the itemised quotation and confirm team availability for Bangalo
               <div className="p-6 overflow-y-auto space-y-6 flex-1">
                 {/* Cart Items */}
                 <div className="space-y-3">
-                  {cartItems.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex items-start justify-between gap-3 p-3 rounded-xl border border-white/10 bg-white/[0.04] shadow-sm"
-                    >
-                      <div
-                        className="w-14 h-14 rounded-xl relative overflow-hidden shrink-0 border border-white/15"
-                        style={{ backgroundColor: item.bgTint }}
-                      >
-                        <Image src={item.image} alt={item.title} fill unoptimized className="object-cover" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between">
-                          <h4 className="font-bold text-xs sm:text-sm text-white truncate">
-                            {item.title}
-                          </h4>
-                          <button
-                            onClick={() => removeCartItem(item.id)}
-                            className="text-xs text-white/40 hover:text-red-400 cursor-pointer"
-                          >
-                            Remove
-                          </button>
-                        </div>
-                        <p className="text-xs text-white/60 mt-0.5 font-medium line-clamp-1">
-                          {item.customisationNote || item.vendor}
-                        </p>
-                        <p className="text-[11px] text-amber-400 font-semibold mt-0.5">
-                          {item.tagType === "fixed" ? "Fixed price item" : "Custom request · Quote pending"}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
+                  {cartItems.map((item) => renderCartItemCard(item, true))}
                 </div>
 
                 {/* Optional Party Note Input */}

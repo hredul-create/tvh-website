@@ -7,6 +7,8 @@ import {
   SlidersHorizontal,
   ArrowUpDown,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Eye,
   Check,
   X,
@@ -17,7 +19,8 @@ import {
   ArrowRight,
   Play,
   PlusSquare,
-  ShieldCheck
+  ShieldCheck,
+  ZoomIn
 } from "lucide-react";
 import ContactModal from "../ContactModal";
 import Link from "next/link";
@@ -1505,6 +1508,7 @@ export default function CustomizablePackagesGrid({
   const sortDropdownRef = useRef<HTMLDivElement>(null);
   const [activeMenuPackage, setActiveMenuPackage] = useState<PackageItem | null>(null);
   const [bookingPackage, setBookingPackage] = useState<PackageItem | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [mounted, setMounted] = useState<boolean>(false);
 
   useEffect(() => {
@@ -1527,6 +1531,7 @@ export default function CustomizablePackagesGrid({
   }, [externalActivePackageId]);
 
   const handleCloseMenuModal = () => {
+    setLightboxIndex(null);
     setActiveMenuPackage(null);
     onCloseExternalPackage?.();
   };
@@ -1544,6 +1549,47 @@ export default function CustomizablePackagesGrid({
       ...activeMenuPackage.menu.liveStation,
     ];
   }, [activeMenuPackage]);
+
+  const lightboxGallery = useMemo(() => {
+    if (!activeMenuPackage) return [];
+    const heroTitle = activeMenuPackage.modalTitle || activeMenuPackage.title;
+    return [
+      {
+        src: activeMenuPackage.image,
+        title: heroTitle,
+        subtitle: selectedServiceName,
+        isVeg: activeMenuPackage.isVeg,
+      },
+      ...allDishes.map((dish) => ({
+        src: getDishImage(dish),
+        title: dish,
+        subtitle: heroTitle,
+        isVeg: isDishVeg(dish),
+      })),
+    ];
+  }, [activeMenuPackage, allDishes, selectedServiceName]);
+
+  const openLightboxByDish = (dishName: string) => {
+    const idx = allDishes.indexOf(dishName);
+    setLightboxIndex(idx >= 0 ? idx + 1 : 0);
+  };
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setLightboxIndex(null);
+      } else if (e.key === "ArrowRight" && lightboxGallery.length > 0) {
+        setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % lightboxGallery.length));
+      } else if (e.key === "ArrowLeft" && lightboxGallery.length > 0) {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev - 1 + lightboxGallery.length) % lightboxGallery.length
+        );
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxIndex, lightboxGallery.length]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -1642,6 +1688,51 @@ export default function CustomizablePackagesGrid({
   }, [selectedServiceOption, selectedServiceName, isVegOnly, selectedBudget, selectedFoodCategory, sortBy]);
 
   const activeFiltersCount = (selectedBudget ? 1 : 0) + (selectedFoodCategory ? 1 : 0);
+
+  const renderDishCard = (item: string, idx: number, isLiveCounter = false) => (
+    <button
+      key={idx}
+      type="button"
+      onClick={() => openLightboxByDish(item)}
+      className={`w-full text-left flex items-center justify-between p-2.5 sm:p-3 rounded-xl border !shadow-none transition-all gap-3 cursor-pointer group ${
+        isLiveCounter
+          ? "bg-brand-perk/10 border-brand-perk/25 hover:border-brand-perk/45"
+          : "bg-[#FAFAFA] dark:bg-white/5 border-[#14140F]/10 dark:border-white/10 hover:border-[#14140F]/25 dark:hover:border-white/20"
+      }`}
+    >
+      <div className="flex items-center gap-3 min-w-0">
+        <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-[#14140F]/10 dark:border-white/10">
+          <img
+            src={getDishImage(item)}
+            alt={item}
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+          />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 flex items-center justify-center transition-colors">
+            <ZoomIn size={14} className="text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow" />
+          </div>
+        </div>
+        <span
+          className={`text-xs sm:text-sm font-semibold truncate ${
+            isLiveCounter ? "text-brand-perk" : "text-white"
+          }`}
+        >
+          {item}
+        </span>
+      </div>
+      <div
+        className={`w-4 h-4 rounded-[2px] border flex items-center justify-center shrink-0 ${
+          isDishVeg(item) ? "border-green-500" : "border-red-600"
+        }`}
+        title={isDishVeg(item) ? "Vegetarian" : "Non-Vegetarian"}
+      >
+        <div
+          className={`w-2 h-2 rounded-full ${
+            isDishVeg(item) ? "bg-green-500" : "bg-red-600"
+          }`}
+        />
+      </div>
+    </button>
+  );
 
   return (
     <div className="mt-14 pt-8">
@@ -1916,7 +2007,7 @@ export default function CustomizablePackagesGrid({
               key={pkg.id}
               whileHover={{ y: -4 }}
               transition={{ duration: 0.2 }}
-              className="bg-[#141419] border border-white/10 hover:border-white/25 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xl group transition-all"
+              className="bg-[#141419] border border-white/10 hover:border-white/25 rounded-2xl overflow-hidden flex flex-col justify-between shadow-[0_3px_12px_rgba(20,20,15,0.06)] dark:shadow-xl group transition-all"
             >
               <div>
                 {/* Image Container with Starter Overlay */}
@@ -1930,7 +2021,7 @@ export default function CustomizablePackagesGrid({
 
                   {/* Featured Starter Pill (Bottom Left of image) */}
                   {pkg.tagStarter && (
-                    <div className="absolute bottom-2.5 left-2.5 z-10">
+                    <div className="absolute bottom-2.5 left-2.5 z-10" data-preserve-dark="true">
                       <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#141414]/90 text-white/90 border border-white/20 backdrop-blur-md shadow-sm">
                         <span className="w-1.5 h-1.5 rounded-full bg-brand-perk" />
                         {pkg.tagStarter}
@@ -2047,13 +2138,13 @@ export default function CustomizablePackagesGrid({
                 className="fixed inset-0 z-[201] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
               >
-              <div className="relative w-full max-w-4xl bg-[#14141B] border border-white/15 rounded-3xl shadow-2xl overflow-hidden my-6 max-h-[92vh] flex flex-col">
+              <div className="relative w-full max-w-4xl bg-white dark:bg-[#14141B] border border-[#14140F]/15 dark:border-white/15 rounded-3xl shadow-2xl overflow-hidden my-6 max-h-[92vh] flex flex-col">
                 
                 {/* 1. Modal Top Header */}
-                <div className="flex items-start justify-between p-5 sm:p-6 pb-4 border-b border-white/10 shrink-0 bg-white/[0.02]">
+                <div className="flex items-start justify-between p-5 sm:p-6 pb-4 border-b border-[#14140F]/10 dark:border-white/10 shrink-0 bg-[#F8FAF6] dark:bg-white/[0.02]">
                   <div>
                     <div className="flex items-center gap-2.5 mb-1">
-                      <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                      <h3 className="text-xl sm:text-2xl font-black text-[#14140F] dark:text-white tracking-tight">
                         {activeMenuPackage.modalTitle || activeMenuPackage.title}
                       </h3>
                       <div
@@ -2065,7 +2156,7 @@ export default function CustomizablePackagesGrid({
                         <div className={`w-2 h-2 rounded-full ${activeMenuPackage.isVeg ? "bg-green-500" : "bg-red-600"}`} />
                       </div>
                     </div>
-                    <p className="text-xs text-white/60 font-medium">
+                    <p className="text-xs text-[#4B5563] dark:text-white/60 font-medium">
                       {activeMenuPackage.breakdown}
                     </p>
                   </div>
@@ -2073,7 +2164,7 @@ export default function CustomizablePackagesGrid({
                   <button
                     type="button"
                     onClick={handleCloseMenuModal}
-                    className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-white/80 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    className="w-9 h-9 rounded-full bg-[#14140F]/5 hover:bg-[#14140F]/10 dark:bg-white/5 dark:hover:bg-white/15 border border-[#14140F]/15 dark:border-white/15 text-[#14140F]/80 dark:text-white/80 hover:text-[#14140F] dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
                     aria-label="Close modal"
                   >
                     <X size={18} />
@@ -2084,20 +2175,28 @@ export default function CustomizablePackagesGrid({
                 <div className="p-5 sm:p-6 overflow-y-auto space-y-8 flex-1">
                   
                   {/* Hero Section */}
-                      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center p-4 sm:p-5 bg-gradient-to-br from-white/[0.04] to-transparent rounded-2xl border border-white/10">
+                      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center p-4 sm:p-5 bg-gradient-to-br from-[#F4F8EE] to-[#FAFAFA] dark:from-white/[0.04] dark:to-transparent rounded-2xl border border-[#14140F]/10 dark:border-white/10">
                         {/* Box Photo */}
-                        <div className="md:col-span-5 relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-white/10 group">
+                        <button
+                          type="button"
+                          onClick={() => setLightboxIndex(0)}
+                          className="md:col-span-5 relative aspect-[4/3] w-full rounded-2xl overflow-hidden shadow-lg dark:shadow-2xl border border-[#14140F]/10 dark:border-white/10 group cursor-zoom-in text-left"
+                          aria-label={`View ${activeMenuPackage.modalTitle || activeMenuPackage.title} photo`}
+                        >
                           <img
                             src={activeMenuPackage.image}
                             alt={activeMenuPackage.modalTitle || activeMenuPackage.title}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                          <div className="absolute bottom-3 left-3 bg-black/75 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 text-[11px] font-bold text-white flex items-center gap-1.5">
+                          <div data-preserve-dark="true" className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all pointer-events-none">
+                            <ZoomIn size={14} />
+                          </div>
+                          <div data-preserve-dark="true" className="absolute bottom-3 left-3 bg-black/75 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 text-[11px] font-bold text-white flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-full bg-brand-perk" />
                             <span>{selectedServiceName}</span>
                           </div>
-                        </div>
+                        </button>
 
                         {/* Title & Description & Dish Preview */}
                         <div className="md:col-span-7 flex flex-col justify-center">
@@ -2128,17 +2227,20 @@ export default function CustomizablePackagesGrid({
                             </div>
                             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
                               {allDishes.map((dish, i) => (
-                                <div
+                                <button
                                   key={i}
-                                  className="w-13 h-13 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 border border-white/15 shadow-sm relative group cursor-pointer"
-                                  title={dish}
+                                  type="button"
+                                  onClick={() => setLightboxIndex(i + 1)}
+                                  className="w-13 h-13 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 border border-[#14140F]/10 dark:border-white/15 shadow-sm relative group cursor-zoom-in"
+                                  title={`Preview ${dish}`}
+                                  aria-label={`Preview ${dish}`}
                                 >
                                   <img
                                     src={getDishImage(dish)}
                                     alt={dish}
                                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                                   />
-                                </div>
+                                </button>
                               ))}
                             </div>
                           </div>
@@ -2157,35 +2259,7 @@ export default function CustomizablePackagesGrid({
                                 <div className="h-px bg-white/10 flex-1" />
                               </div>
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                {section.items.map((item, idx) => (
-                                  <div
-                                    key={idx}
-                                    className="flex items-center justify-between p-2.5 sm:p-3 rounded-xl border border-white/10 hover:border-white/20 bg-white/5 transition-all gap-3"
-                                  >
-                                    <div className="flex items-center gap-3 min-w-0">
-                                      <img
-                                        src={getDishImage(item)}
-                                        alt={item}
-                                        className="w-12 h-12 rounded-lg object-cover shrink-0 border border-white/10"
-                                      />
-                                      <span className="text-xs sm:text-sm font-semibold truncate text-white">
-                                        {item}
-                                      </span>
-                                    </div>
-                                    <div
-                                      className={`w-4 h-4 rounded-[2px] border flex items-center justify-center shrink-0 ${
-                                        isDishVeg(item) ? "border-green-500" : "border-red-600"
-                                      }`}
-                                      title={isDishVeg(item) ? "Vegetarian" : "Non-Vegetarian"}
-                                    >
-                                      <div
-                                        className={`w-2 h-2 rounded-full ${
-                                          isDishVeg(item) ? "bg-green-500" : "bg-red-600"
-                                        }`}
-                                      />
-                                    </div>
-                                  </div>
-                                ))}
+                                {section.items.map((item, idx) => renderDishCard(item, idx))}
                               </div>
                             </div>
                           ))
@@ -2201,35 +2275,7 @@ export default function CustomizablePackagesGrid({
                                   <div className="h-px bg-white/10 flex-1" />
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                  {activeMenuPackage.menu.mains.map((item, idx) => (
-                                    <div
-                                      key={idx}
-                                      className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 transition-all gap-3"
-                                    >
-                                      <div className="flex items-center gap-3 min-w-0">
-                                        <img
-                                          src={getDishImage(item)}
-                                          alt={item}
-                                          className="w-12 h-12 rounded-lg object-cover shrink-0 border border-white/10"
-                                        />
-                                        <span className="text-xs sm:text-sm font-semibold text-white truncate">
-                                          {item}
-                                        </span>
-                                      </div>
-                                      <div
-                                        className={`w-4 h-4 rounded-[2px] border flex items-center justify-center shrink-0 ${
-                                          isDishVeg(item) ? "border-green-500" : "border-red-600"
-                                        }`}
-                                        title={isDishVeg(item) ? "Vegetarian" : "Non-Vegetarian"}
-                                      >
-                                        <div
-                                          className={`w-2 h-2 rounded-full ${
-                                            isDishVeg(item) ? "bg-green-500" : "bg-red-600"
-                                          }`}
-                                        />
-                                      </div>
-                                    </div>
-                                  ))}
+                                  {activeMenuPackage.menu.mains.map((item, idx) => renderDishCard(item, idx))}
                                 </div>
                               </div>
                             )}
@@ -2244,35 +2290,7 @@ export default function CustomizablePackagesGrid({
                                   <div className="h-px bg-white/10 flex-1" />
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                  {activeMenuPackage.menu.riceBreads.map((item, idx) => (
-                                    <div
-                                      key={idx}
-                                      className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 transition-all gap-3"
-                                    >
-                                      <div className="flex items-center gap-3 min-w-0">
-                                        <img
-                                          src={getDishImage(item)}
-                                          alt={item}
-                                          className="w-12 h-12 rounded-lg object-cover shrink-0 border border-white/10"
-                                        />
-                                        <span className="text-xs sm:text-sm font-semibold text-white truncate">
-                                          {item}
-                                        </span>
-                                      </div>
-                                      <div
-                                        className={`w-4 h-4 rounded-[2px] border flex items-center justify-center shrink-0 ${
-                                          isDishVeg(item) ? "border-green-500" : "border-red-600"
-                                        }`}
-                                        title={isDishVeg(item) ? "Vegetarian" : "Non-Vegetarian"}
-                                      >
-                                        <div
-                                          className={`w-2 h-2 rounded-full ${
-                                            isDishVeg(item) ? "bg-green-500" : "bg-red-600"
-                                          }`}
-                                        />
-                                      </div>
-                                    </div>
-                                  ))}
+                                  {activeMenuPackage.menu.riceBreads.map((item, idx) => renderDishCard(item, idx))}
                                 </div>
                               </div>
                             )}
@@ -2287,35 +2305,7 @@ export default function CustomizablePackagesGrid({
                                   <div className="h-px bg-white/10 flex-1" />
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                  {activeMenuPackage.menu.starters.map((item, idx) => (
-                                    <div
-                                      key={idx}
-                                      className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 transition-all gap-3"
-                                    >
-                                      <div className="flex items-center gap-3 min-w-0">
-                                        <img
-                                          src={getDishImage(item)}
-                                          alt={item}
-                                          className="w-12 h-12 rounded-lg object-cover shrink-0 border border-white/10"
-                                        />
-                                        <span className="text-xs sm:text-sm font-semibold text-white truncate">
-                                          {item}
-                                        </span>
-                                      </div>
-                                      <div
-                                        className={`w-4 h-4 rounded-[2px] border flex items-center justify-center shrink-0 ${
-                                          isDishVeg(item) ? "border-green-500" : "border-red-600"
-                                        }`}
-                                        title={isDishVeg(item) ? "Vegetarian" : "Non-Vegetarian"}
-                                      >
-                                        <div
-                                          className={`w-2 h-2 rounded-full ${
-                                            isDishVeg(item) ? "bg-green-500" : "bg-red-600"
-                                          }`}
-                                        />
-                                      </div>
-                                    </div>
-                                  ))}
+                                  {activeMenuPackage.menu.starters.map((item, idx) => renderDishCard(item, idx))}
                                 </div>
                               </div>
                             )}
@@ -2330,35 +2320,7 @@ export default function CustomizablePackagesGrid({
                                   <div className="h-px bg-white/10 flex-1" />
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                  {activeMenuPackage.menu.liveStation.map((item, idx) => (
-                                    <div
-                                      key={idx}
-                                      className="flex items-center justify-between p-2.5 rounded-xl bg-brand-perk/10 border border-brand-perk/20 hover:border-brand-perk/40 transition-all gap-3"
-                                    >
-                                      <div className="flex items-center gap-3 min-w-0">
-                                        <img
-                                          src={getDishImage(item)}
-                                          alt={item}
-                                          className="w-12 h-12 rounded-lg object-cover shrink-0 border border-brand-perk/30"
-                                        />
-                                        <span className="text-xs sm:text-sm font-semibold text-brand-perk truncate">
-                                          {item}
-                                        </span>
-                                      </div>
-                                      <div
-                                        className={`w-4 h-4 rounded-[2px] border flex items-center justify-center shrink-0 ${
-                                          isDishVeg(item) ? "border-green-500" : "border-red-600"
-                                        }`}
-                                        title={isDishVeg(item) ? "Vegetarian" : "Non-Vegetarian"}
-                                      >
-                                        <div
-                                          className={`w-2 h-2 rounded-full ${
-                                            isDishVeg(item) ? "bg-green-500" : "bg-red-600"
-                                          }`}
-                                        />
-                                      </div>
-                                    </div>
-                                  ))}
+                                  {activeMenuPackage.menu.liveStation.map((item, idx) => renderDishCard(item, idx, true))}
                                 </div>
                               </div>
                             )}
@@ -2373,35 +2335,7 @@ export default function CustomizablePackagesGrid({
                                   <div className="h-px bg-white/10 flex-1" />
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                  {activeMenuPackage.menu.desserts.map((item, idx) => (
-                                    <div
-                                      key={idx}
-                                      className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 transition-all gap-3"
-                                    >
-                                      <div className="flex items-center gap-3 min-w-0">
-                                        <img
-                                          src={getDishImage(item)}
-                                          alt={item}
-                                          className="w-12 h-12 rounded-lg object-cover shrink-0 border border-white/10"
-                                        />
-                                        <span className="text-xs sm:text-sm font-semibold text-white truncate">
-                                          {item}
-                                        </span>
-                                      </div>
-                                      <div
-                                        className={`w-4 h-4 rounded-[2px] border flex items-center justify-center shrink-0 ${
-                                          isDishVeg(item) ? "border-green-500" : "border-red-600"
-                                        }`}
-                                        title={isDishVeg(item) ? "Vegetarian" : "Non-Vegetarian"}
-                                      >
-                                        <div
-                                          className={`w-2 h-2 rounded-full ${
-                                            isDishVeg(item) ? "bg-green-500" : "bg-red-600"
-                                          }`}
-                                        />
-                                      </div>
-                                    </div>
-                                  ))}
+                                  {activeMenuPackage.menu.desserts.map((item, idx) => renderDishCard(item, idx))}
                                 </div>
                               </div>
                             )}
@@ -2443,7 +2377,8 @@ export default function CustomizablePackagesGrid({
                           ].map((video, idx) => (
                             <div
                               key={idx}
-                              className="group relative rounded-2xl overflow-hidden aspect-[9/13] bg-black border border-white/10 shadow-lg"
+                              data-preserve-dark="true"
+                              className="group relative rounded-2xl overflow-hidden aspect-[9/13] bg-black border border-[#14140F]/10 dark:border-white/10 shadow-lg"
                             >
                               <video
                                 src={video.src}
@@ -2478,8 +2413,8 @@ export default function CustomizablePackagesGrid({
                 </div>
 
                 {/* 4. Sticky Bottom Bar */}
-                <div className="p-4 sm:p-5 bg-[#101016]/95 backdrop-blur-md border-t border-white/10 flex flex-col items-center gap-3 shrink-0">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-white/90">
+                <div className="p-4 sm:p-5 bg-white/95 dark:bg-[#101016]/95 backdrop-blur-md border-t border-[#14140F]/10 dark:border-white/10 shadow-[0_-8px_25px_rgba(0,0,0,0.06)] dark:shadow-none flex flex-col items-center gap-3 shrink-0">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#14140F]/90 dark:text-white/90">
                     <span role="img" aria-label="diya">🪔</span>
                     <span>Add extra sweets or swap dishes in the next step</span>
                   </div>
@@ -2505,6 +2440,116 @@ export default function CustomizablePackagesGrid({
       </AnimatePresence>,
       document.body
     )}
+
+      {/* ======================================================== */}
+      {/* 5B. IMAGE LIGHTBOX POPUP MODAL                           */}
+      {/* ======================================================== */}
+      {mounted && typeof document !== "undefined" && createPortal(
+        <AnimatePresence>
+          {lightboxIndex !== null && lightboxGallery[lightboxIndex] && (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setLightboxIndex(null)}
+                className="fixed inset-0 bg-black/80 backdrop-blur-md z-[250]"
+              />
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94, y: 12 }}
+                transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                className="fixed inset-0 z-[251] flex items-center justify-center p-4 sm:p-6 pointer-events-none"
+              >
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="pointer-events-auto relative w-full max-w-lg bg-white dark:bg-[#16161D] border border-[#14140F]/15 dark:border-white/15 rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+                >
+                  {/* Header */}
+                  <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#14140F]/10 dark:border-white/10 bg-[#F8FAF6] dark:bg-white/[0.02]">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div
+                        className={`w-4 h-4 rounded-[2px] border flex items-center justify-center shrink-0 ${
+                          lightboxGallery[lightboxIndex].isVeg ? "border-green-500" : "border-red-600"
+                        }`}
+                        title={lightboxGallery[lightboxIndex].isVeg ? "Vegetarian" : "Non-Vegetarian"}
+                      >
+                        <div
+                          className={`w-2 h-2 rounded-full ${
+                            lightboxGallery[lightboxIndex].isVeg ? "bg-green-500" : "bg-red-600"
+                          }`}
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <h4 className="text-sm sm:text-base font-black text-[#14140F] dark:text-white truncate">
+                          {lightboxGallery[lightboxIndex].title}
+                        </h4>
+                        <p className="text-[11px] text-[#4B5563] dark:text-white/60 truncate">
+                          {lightboxGallery[lightboxIndex].subtitle} &bull; {lightboxIndex + 1} / {lightboxGallery.length}
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(null)}
+                      className="w-9 h-9 rounded-full bg-[#14140F]/5 hover:bg-[#14140F]/10 dark:bg-white/5 dark:hover:bg-white/15 border border-[#14140F]/15 dark:border-white/15 text-[#14140F]/80 dark:text-white/80 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                      aria-label="Close image popup"
+                    >
+                      <X size={18} />
+                    </button>
+                  </div>
+
+                  {/* Image Preview Area */}
+                  <div className="relative bg-[#F3F4F6] dark:bg-[#0D0D11] h-[280px] sm:h-[340px] flex items-center justify-center p-4 sm:p-6">
+                    <img
+                      src={lightboxGallery[lightboxIndex].src}
+                      alt={lightboxGallery[lightboxIndex].title}
+                      className={
+                        lightboxIndex === 0
+                          ? "w-full h-full rounded-2xl object-cover shadow-md"
+                          : "w-56 h-56 sm:w-64 sm:h-64 rounded-2xl object-cover shadow-lg border border-[#14140F]/10 dark:border-white/10"
+                      }
+                    />
+
+                    {lightboxGallery.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setLightboxIndex((prev) =>
+                              prev === null ? null : (prev - 1 + lightboxGallery.length) % lightboxGallery.length
+                            )
+                          }
+                          className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white dark:bg-black/70 dark:hover:bg-black border border-[#14140F]/15 dark:border-white/20 text-[#14140F] dark:text-white flex items-center justify-center shadow-lg transition-all cursor-pointer"
+                          aria-label="Previous image"
+                        >
+                          <ChevronLeft size={20} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setLightboxIndex((prev) =>
+                              prev === null ? null : (prev + 1) % lightboxGallery.length
+                            )
+                          }
+                          className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white dark:bg-black/70 dark:hover:bg-black border border-[#14140F]/15 dark:border-white/20 text-[#14140F] dark:text-white flex items-center justify-center shadow-lg transition-all cursor-pointer"
+                          aria-label="Next image"
+                        >
+                          <ChevronRight size={20} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       {/* ======================================================== */}
       {/* 6. BUDGET & FILTER POPUP MODAL (Dark Luxury Website Theme) */}
