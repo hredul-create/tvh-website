@@ -393,11 +393,71 @@ html.light .bg-black\/85 .text-white\/60 {
 }
 
 /* Header navbar in Light Mode */
-html.light header.bg-\[\#1A1A1A\]\/95,
 html.light header.bg-\[\#141419\]\/90 {
-  background-color: rgba(255, 255, 255, 0.94) !important;
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(20px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(170%) !important;
   border-color: rgba(20, 20, 15, 0.08) !important;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* ==========================================================================
+   Apple-style Liquid Glass Pill Navbar
+   ========================================================================== */
+.navbar-liquid-glass {
+  position: relative;
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  background: linear-gradient(
+    135deg,
+    rgba(32, 34, 30, 0.62) 0%,
+    rgba(18, 19, 22, 0.46) 55%,
+    rgba(28, 36, 24, 0.54) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.26),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.35),
+    0 14px 38px -8px rgba(0, 0, 0, 0.62),
+    0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.navbar-liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(255, 255, 255, 0) 65%
+  );
+}
+
+html.light .navbar-liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.34) 52%,
+    rgba(242, 250, 236, 0.48) 100%
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 2px rgba(20, 20, 15, 0.06),
+    0 12px 32px -6px rgba(20, 20, 15, 0.12),
+    0 2px 8px rgba(20, 20, 15, 0.05) !important;
+}
+
+html.light .navbar-liquid-glass::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.16) 42%,
+    rgba(255, 255, 255, 0) 70%
+  );
 }
 
 /* Light Mode: Borders */

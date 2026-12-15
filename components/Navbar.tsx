@@ -37,10 +37,12 @@ export default function Navbar() {
       <div className="fixed top-0 left-0 right-0 z-40">
         <header
           className={`transition-all duration-300 ${
-            isScrolled ? "bg-[#1A1A1A]/95 backdrop-blur-md rounded-full m-3 max-w-6xl mx-auto p-2 shadow-[0_10px_30px_rgba(0,0,0,0.5)] border border-white/10" : "bg-transparent py-3 border border-transparent m-0"
+            isScrolled
+              ? "navbar-liquid-glass rounded-full m-3 max-w-6xl mx-auto p-2"
+              : "bg-transparent py-3 border border-transparent m-0"
           }`}
         >
-        <div className={`flex items-center justify-between transition-all duration-300 ${
+        <div className={`relative z-10 flex items-center justify-between transition-all duration-300 ${
           isScrolled ? "w-full px-0" : "container mx-auto px-6 max-w-7xl"
         }`}>
           <Link href="/" className="flex items-center gap-3 cursor-pointer hover:scale-105 transition-transform">
